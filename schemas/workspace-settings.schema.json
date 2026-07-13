@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.product/schemas/workspace-settings.schema.json",
+  "title": "ProductWorkspaceSettings",
+  "type": "object",
+  "required": [
+    "schemaVersion"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "exclude": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "certifiedLanguagesOnly": {
+      "type": "boolean",
+      "default": false
+    },
+    "graph": {
+      "type": "object",
+      "properties": {
+        "defaultDepth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "nodeLimit": {
+          "type": "integer",
+          "minimum": 100
+        },
+        "layout": {
+          "enum": [
+            "force",
+            "radialOut",
+            "topDown",
+            "leftToRight"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "plugins": {
+      "type": "array"
+    }
+  },
+  "additionalProperties": false
+}

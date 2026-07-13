@@ -1,0 +1,28 @@
+﻿id,goal,task,depends_on,acceptance,priority
+G0-01,G0,Create evaluation fork and upstream remote,,repo sync verified,P0
+G0-02,G0,Build and test upstream on Windows,G0-01,build/lint/typecheck/test results recorded,P0
+G0-03,G0,Run core index on Tier 1 fixtures,G0-02,graph cache generated for all fixtures,P0
+G0-04,G0,Package native core in Electron spike,G0-02,packaged app indexes fixture,P0
+G1-01,G1,Bootstrap pnpm/Turbo/Electron monorepo,G0-04,packaged blank app runs,P0
+G1-02,G1,Implement secure preload and IPC allowlist,G1-01,security tests pass,P0
+G2-01,G2,Define AnalysisEnginePort,G1-01,contract package builds,P0
+G2-02,G2,Implement CodeGraphy workspace status/index,G2-01,fixture full index succeeds,P0
+G2-03,G2,Map upstream graph to canonical model,G2-02,golden snapshot passes,P0
+G3-01,G3,Implement deterministic canonical IDs,G2-03,repeated index is deterministic,P0
+G3-02,G3,Implement neighborhood and path query,G3-01,query tests pass,P0
+G4-01,G4,Implement workspace open and recent projects,G1-02,workspace state persists,P0
+G4-02,G4,Implement virtualized file tree,G4-01,100k entry test remains responsive,P0
+G5-01,G5,Implement GraphRendererPort,G3-02,renderer independent contract exists,P0
+G5-02,G5,Implement 2D graph interactions,G5-01,zoom/pan/select/drag pass E2E,P0
+G5-03,G5,Implement focus/depth/LOD projection,G5-02,large graph target met,P0
+G6-01,G6,Integrate Monaco tabs and file read,G4-01,tree and graph open source file,P0
+G6-02,G6,Implement safe save and conflict detection,G6-01,conflict tests pass,P0
+G7-01,G7,Implement watcher batching,G4-02,event storm test passes,P0
+G7-02,G7,Implement changed-file refresh and graph patch,"G7-01,G2-02",single save updates graph incrementally,P0
+G8-01,G8,Add symbol/file/ripgrep search,"G3-02,G4-02",search latency target met,P1
+G8-02,G8,Add relation inspector and evidence navigation,"G5-02,G6-01",edge evidence opens source range,P0
+G9-01,G9,Build C#/TS/Kotlin/Python ground truth suite,G2-03,quality report generated,P0
+G10-01,G10,Implement product plugin host,G1-02,plugin crash isolation works,P1
+G10-02,G10,Implement VB6 baseline analyzer plugin,G10-01,VB6 symbols visible,P1
+G11-01,G11,Add SBOM and third-party notices,G1-01,release artifacts include notices,P0
+G11-02,G11,Complete Windows installer and clean VM test,"G7-02,G11-01",release checklist passes,P0

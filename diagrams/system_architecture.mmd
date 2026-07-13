@@ -1,0 +1,10 @@
+flowchart LR
+  Renderer[Electron Renderer] -->|Typed IPC| Main[Electron Main]
+  Main --> Analysis[Analysis Utility Process]
+  Analysis --> Adapter[CodeGraphy Adapter]
+  Adapter --> Core[@codegraphy-dev/core]
+  Core --> UpstreamCache[(graph.lbug)]
+  Analysis --> ProductCache[(Projection Cache)]
+  Main --> Files[File Operations]
+  Main --> Search[ripgrep]
+  Main --> Plugins[Plugin Host]
