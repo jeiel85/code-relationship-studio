@@ -15,6 +15,8 @@ const DARK_THEME = {
   '--crs-fg': '#e5e7eb',
   '--crs-border': '#374151',
   '--crs-focus': '#facc15',
+  '--crs-error': '#f87171',
+  '--crs-link': '#38bdf8',
 } as const;
 
 // Near-maximum contrast pairing (pure black / pure white) plus a highly visible focus ring,
@@ -27,6 +29,11 @@ const HIGH_CONTRAST_THEME = {
   '--crs-fg': '#ffffff',
   '--crs-border': '#ffffff',
   '--crs-focus': '#ffd400',
+  // Same hex as DARK_THEME -- both already clear WCAG AA (>=4.5:1) against black and
+  // against #111827 (verified: #f87171 ~7.6:1/6.4:1, #38bdf8 ~9.8:1/8.3:1), so no separate
+  // high-contrast variant is needed for these two.
+  '--crs-error': '#f87171',
+  '--crs-link': '#38bdf8',
 } as const;
 
 export function applyTheme(theme: UiTheme): void {

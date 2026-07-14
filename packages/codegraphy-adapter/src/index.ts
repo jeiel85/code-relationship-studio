@@ -20,8 +20,10 @@ import type {
   WorkspaceIndexStatus,
 } from '@product/graph-domain';
 
-const ENGINE_ID = '@codegraphy-dev/core';
-const ENGINE_VERSION = '1.7.2';
+// Exported (not just used internally) so apps/desktop's GraphController can build a
+// ProjectionCacheStore cache key without having to run the engine first.
+export const ENGINE_ID = '@codegraphy-dev/core';
+export const ENGINE_VERSION = '1.7.2';
 
 /**
  * GOAL 10: exported (not just used internally) so `apps/desktop`'s GraphController can derive

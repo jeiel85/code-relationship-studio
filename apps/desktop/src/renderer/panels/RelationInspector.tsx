@@ -81,7 +81,7 @@ export function RelationInspector(): React.ReactElement {
               data-testid={`evidence-source-${evidence.id}`}
               role="button"
               tabIndex={0}
-              style={{ cursor: 'pointer', color: '#38bdf8' }}
+              style={{ cursor: 'pointer', color: 'var(--crs-link)' }}
               onClick={() => revealEvidence(evidence, false)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
@@ -97,7 +97,7 @@ export function RelationInspector(): React.ReactElement {
                 data-testid={`evidence-target-${evidence.id}`}
                 role="button"
                 tabIndex={0}
-                style={{ cursor: 'pointer', color: '#38bdf8' }}
+                style={{ cursor: 'pointer', color: 'var(--crs-link)' }}
                 onClick={() => revealEvidence(evidence, true)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {

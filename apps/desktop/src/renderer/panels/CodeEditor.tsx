@@ -337,7 +337,7 @@ export function CodeEditor(): React.ReactElement {
                 cursor: 'pointer',
                 fontStyle: tab.isPreview ? 'italic' : 'normal',
                 fontWeight: isActive ? 'bold' : 'normal',
-                borderBottom: isActive ? '2px solid #38bdf8' : '2px solid transparent',
+                borderBottom: isActive ? '2px solid var(--crs-link)' : '2px solid transparent',
                 display: 'flex',
                 alignItems: 'center',
                 gap: 4,
@@ -365,11 +365,11 @@ export function CodeEditor(): React.ReactElement {
           );
         })}
       </div>
-      {saveError && <div style={{ color: '#f87171', padding: '2px 8px' }}>{saveError}</div>}
+      {saveError && <div style={{ color: 'var(--crs-error)', padding: '2px 8px' }}>{saveError}</div>}
       <div ref={containerRef} style={{ flex: 1, minHeight: 0 }} data-testid="monaco-editor-host" />
       {conflictPath && (
         <div data-testid="conflict-dialog" style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <div style={{ background: '#1f2937', padding: 16, borderRadius: 8 }}>
+          <div style={{ background: 'var(--crs-bg-elevated)', padding: 16, borderRadius: 8 }}>
             <div>{conflictPath}이(가) 디스크에서 변경되었습니다. 덮어쓰지 않았습니다.</div>
             <button type="button" data-testid="conflict-reload" onClick={() => void handleReloadFromDisk(conflictPath)}>
               디스크 버전 불러오기

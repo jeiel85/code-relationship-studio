@@ -634,3 +634,81 @@ preload/index.ts, App.tsx, electron-builder.yml)을 건드리는 배선·온보�
 - **미구현 (명시)**: navigation history(Alt+Left/Right 탐색 이력) — GOAL6 작업 목록에 있었으나
   4개 종료조건(그래프 클릭 줄/열, 순환 없는 동기화, 외부 변경 충돌 방지, CRLF/BOM 보존)에는
   포함되지 않아 우선순위를 낮춰 미구현으로 남김.
+
+## GOAL 1-12 이후 후속 작업 (2026-07-14)
+
+GOAL 1-12 완료(v0.1.0) 후 남겨둔 4개 후속 과제를 이 세션에서 처리. 분석은 3개 Explore 에이전트를
+병렬로 조사(각자 다른 영역이라 독립적), 구현·검증은 메인 세션이 순차 수행.
+
+- **ProjectionCacheStore 앱 배선 (완료)**: `packages/graph-query`의 `ProjectionCacheStore`(GOAL3부터
+  존재·테스트됐지만 미사용 상태였음)를 `GraphController.indexWorkspace`에 실제로 연결.
+  `packages/codegraphy-adapter`의 `ENGINE_ID`/`ENGINE_VERSION`을 export(캐시 키 조립에 필요했으나
+  기존엔 비공개였음). 캐시 키는 `{workspaceId, schemaVersion:1, engineVersion}` 3가지뿐이라
+  콘텐츠 지문이 없음(03_system_architecture.md §5.2가 요구하는 workspace/plugin fingerprint는
+  여전히 없는 채로 GOAL3부터 알려진 갭) — 이 갭이 "캐시 hit이 무조건 최신이라고 잘못 믿는" 문제로
+  이어지지 않도록, 캐시 hit 시 캐시된 스냅샷을 즉시 반환하면서 동시에 백그라운드로 진짜 전체
+  재인덱싱을 돌려 GOAL7의 기존 diff/patch 인프라(`diffCanonicalGraphs`, `graph/patch` IPC)로
+  변경분만 반영하는 방식(`reconcileInBackground`)으로 설계 — 캐시는 "즉시 표시"만 담당하고
+  "정합성"은 기존 patch 메커니즘이 담당하도록 역할을 분리. `graph/indexWorkspace` IPC 핸들러 본문을
+  `GraphController.indexWorkspace(root)` 공개 메서드로 분리해 Electron 런타임 없이 vitest로 캐시
+  hit/miss/reconcile 전체 흐름을 유닛 테스트(`apps/desktop/test/graph-controller.test.ts` 신규 2개
+  — analysisProcess/pluginHost를 최소 스텁으로 주입, `indexVb6Plugin`의 ripgrep 호출만 실제 빈
+  임시 디렉터리에 대해 실행). 검증: desktop 유닛 32개(신규 2개 포함)·lint·typecheck·전체 e2e 39개
+  (accessibility/graph-canvas/plugin-host-vb6 포함) 전부 통과.
+- **나머지 하드코딩 색상 테마 전환 (완료)**: `--crs-error`/`--crs-link` CSS 변수 2개를 `theme.ts`의
+  DARK_THEME/HIGH_CONTRAST_THEME 양쪽에 추가(WCAG 대비 계산 확인 — `#f87171`는 검정/`#111827`
+  배경 모두에서 6.4:1 이상, `#38bdf8`는 8:1 이상이라 두 테마에서 같은 값을 재사용해도 안전).
+  `ThreePanelLayout`/`EditorAndInspector`의 resize handle(`#3a3a3a` 하드코딩 → `var(--crs-border)`,
+  고대비 모드에서 흰색 핸들로 실제로 더 잘 보이게 됨), `CodeEditor`의 충돌 다이얼로그 배경
+  (`#1f2937` 하드코딩 → `var(--crs-bg-elevated)`, 이미 다른 곳(OnboardingOverlay/SearchPalette)이
+  쓰던 변수와 동일하게 맞춤), 에러 텍스트 4곳(CodeEditor 저장 에러, GraphCanvas 경로 타임아웃·에러
+  placeholder, SearchPalette 검색 타임아웃), 링크색 3곳(CodeEditor 활성 탭 밑줄, RelationInspector
+  evidence 링크 2곳)을 변수 참조로 전환. **의도적으로 남긴 것**: RelationInspector의
+  `STATUS_COLOR`(exact/inferred/heuristic/ambiguous/unresolved), CodeEditor의
+  `CERTIFICATION_COLOR`(certified/experimental), `CrashRecoveryBanner`의 경고색 — 이들은 테마(다크/
+  고대비)에 따라 바뀌어야 할 "표면" 색이 아니라 데이터 카테고리를 나타내는 시맨틱 색(04번 문서 §4
+  "색상만으로 상태 구분 금지" 규칙에 따라 이미 텍스트 라벨과 함께 표시됨)이라 전환 대상에서 제외.
+  검증: desktop e2e `accessibility.spec.ts` 4개 전체 통과(고대비 토글 실제 배경색 변경 포함).
+- **5,000-file 검색 타임아웃 원인 조사 (조사 + 저위험 완화 적용, 근본 원인은 미확정)**: `packages/
+  search`의 `RipgrepSearch.run()`이 `spawn()`에 `windowsHide` 옵션 없이 호출되던 것을 발견
+  (콘솔 서브시스템 바이너리를 GUI 서브시스템 프로세스에서 스폰할 때마다 매번 새 콘솔 호스트를
+  붙여야 하는 이론적 오버헤드) → `windowsHide: true` 추가(non-Windows에서는 no-op, 부작용 없음).
+  이 세션에서 직접 5,000-file 동시 spawn(파일 목록 2개 + 콘텐츠 검색 1개, 실제 product 코드와
+  동일한 인자로) 재현 벤치마크를 작성해 실행한 결과, **더 크고 다른 원인을 발견**: `windowsHide`
+  값과 무관하게, 방금 생성한 5,000개 파일에 대한 **첫 콘텐츠 검색(`--json`, 파일을 실제로 여는
+  검색)이 62초** 걸렸고 이후 동일 파일에 대한 재검색은 500ms대로 즉시 빨라짐(파일 목록만 보는
+  `--files`는 매번 빨랐음) — "새로 생성된 파일을 처음 열 때만 느리고, 그 다음부터는 빠르다"는
+  패턴은 실시간 백신의 on-access 스캔(새로 쓰여진 파일을 처음 읽을 때 스캔하고 결과를 캐싱)의
+  전형적인 특징과 정확히 일치. PROGRESS.md GOAL11 시점엔 "이 샌드박스엔 실제 백신이 없다"고
+  기록돼 있었으나, 이번 세션 환경(Windows 11 Pro)에서 실측한 결과가 이 가정과 다르게 나온 것으로
+  보아, 세션마다 실행 환경이 달라질 수 있다는 점 자체가 이번 조사의 발견 중 하나. **결론**: 근본
+  원인은 여전히 확정 못 함(관리자 권한 없이 Windows Defender 보호 기록을 직접 조회하지 않았음 —
+  보안 설정 조회/변경은 범위 밖으로 판단), `windowsHide: true`는 이론적으로 타당하고 부작용 없는
+  개선이라 적용했지만 이번 벤치마크로는 그 자체의 효과를 깨끗하게 분리 측정하지 못함(첫 실행
+  콜드스타트 효과와 실행 순서가 뒤섞임). 검증: `packages/search` 유닛 9개(300ms 벤치마크 포함)·
+  typecheck 통과. 벤치마크 스크립트는 일회성 조사용이라 커밋 대상에서 제외(스크래치패드에만 존재).
+  **후속 과제로 재등록**: 실제 사용자 머신에서 Windows 보안 앱의 "보호 기록"을 확인하거나, 개발
+  워크스페이스 경로를 Defender 실시간 검사 제외 목록에 추가해보는 실측 검증이 필요.
+- **Kotlin/Python 인증 게이트 upstream patch 검토 (조사만, 패치는 적용 안 함 — 사용자 결정)**:
+  `LANGUAGE_CERTIFICATION_REPORT.md`에 적힌 patch 후보를 실제로 재현 검증한 결과:
+  - **Python**: 기존에 기록된 "patch 후보"(`.default.language`로 한 줄 수정)가 **실제로는
+    크래시를 해결하지 못함**을 직접 재현으로 확인(`.default`/`.default.language` 둘 다 동일하게
+    `initializeLanguageNodeClasses`에서 크래시, `getNodeTypeNamesById()`가 두 경우 모두 `undefined`
+    반환 — 정상 동작하는 C# grammar는 503개 반환). 실제 원인은 `tree-sitter-python@0.25.0`과 설치된
+    `tree-sitter@0.25.0` 런타임 간의 더 깊은 네이티브 ABI 불일치로 추정(다른 대부분의 grammar는
+    구버전 ABI 세대에 고정돼 있고 정상 동작). 기존 리포트의 원인 진단 자체가 틀렸다는 것을 이번에
+    처음 확인 — `LANGUAGE_CERTIFICATION_REPORT.md`에 정정 기록.
+  - **Kotlin**: 처음으로 근본 원인을 특정 — vendored `dist/index.js`의 `handleKotlinCallExpression`
+    (같은 파일 내 호출을 무조건 버림)과 `resolveKotlinReferencePath`(같은 파일 내 로컬 심볼 조회
+    로직이 아예 없음) 두 함수. 한 줄 패치가 아니라 분석기 로직 일부를 새로 작성해야 하는 수준이라
+    리스크·공수가 원래 예상(리포트에 이미 "patch 후보"가 있을 것이라는 가정)보다 큼.
+  - 두 언어 모두 **원래 예상보다 실제 수정 난이도가 높다는 것이 이번 조사의 핵심 발견**이라
+    사용자에게 그대로 보고했고, 사용자가 "여기서 종료(문서화만)"를 선택 — 실제 패치는 적용하지
+    않음. `LANGUAGE_CERTIFICATION_REPORT.md`의 해당 두 항목에 정정된 원인 분석을 기록해 다음
+    세션이 정확한 출발점에서 시작할 수 있도록 함.
+- **공통 검증**: 이 4개 작업 전체에 걸쳐 `pnpm --filter @product/desktop
+  build/lint/typecheck/test`, `pnpm --filter @product/codegraphy-adapter test`,
+  `pnpm --filter @product/graph-query test`, `pnpm --filter @product/search typecheck test`,
+  desktop e2e 39개(`npx playwright test`) 전부 재실행해 통과 확인 — 코드 수정이 있었던
+  ProjectionCacheStore/색상 테마/search windowsHide 3개 항목만 실제 구현했고, Kotlin/Python은
+  조사만 하고 코드는 건드리지 않음.

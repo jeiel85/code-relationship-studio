@@ -2,6 +2,7 @@ import { app, BrowserWindow, dialog, ipcMain, session } from 'electron';
 import * as path from 'node:path';
 import { AppUiStateStore, type AppUiState } from '@product/settings';
 import { DiagnosticsRecorder, CrashReportStore, buildDiagnosticsExport, writeDiagnosticsBundle } from '@product/diagnostics';
+import { ProjectionCacheStore } from '@product/graph-query';
 import { applySessionSecurityDefaults, applyWindowSecurityDefaults } from './security';
 import { WorkspaceController } from './workspace';
 import { AnalysisProcessController } from './analysisProcess';
@@ -24,6 +25,13 @@ function createUiStateStore(): AppUiStateStore {
 
 function createCrashReportStore(): CrashReportStore {
   return new CrashReportStore(path.join(app.getPath('userData'), 'diagnostics', 'crashes.jsonl'));
+}
+
+// GOAL 3/12-5: "Product Projection Cache" (03_system_architecture.md §5.2) -- separate from
+// and unrelated to upstream's own `<workspace>/.codegraphy` cache (quarantined independently
+// by `quarantineCorruptedCache`).
+function createProjectionCacheStore(): ProjectionCacheStore {
+  return new ProjectionCacheStore(path.join(app.getPath('userData'), 'projection-cache'));
 }
 
 /** GOAL 12 sample project: bundled via electron-builder's `extraResources` (see
@@ -136,7 +144,8 @@ app.whenReady().then(() => {
 
   const analysisProcess = new AnalysisProcessController();
   const pluginHost = new PluginHostController();
-  const graphController = new GraphController(analysisProcess, pluginHost, () => mainWindow, diagnosticsRecorder);
+  const projectionCacheStore = createProjectionCacheStore();
+  const graphController = new GraphController(analysisProcess, pluginHost, () => mainWindow, diagnosticsRecorder, projectionCacheStore);
   graphController.registerIpcHandlers();
   workspaceController.onFsEvents((workspaceRoot, events) => graphController.handleFsEvents(workspaceRoot, events));
 

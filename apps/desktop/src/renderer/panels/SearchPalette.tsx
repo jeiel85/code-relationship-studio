@@ -150,7 +150,7 @@ export function SearchPalette(): React.ReactElement | null {
           style={{ padding: 8, border: 'none', outline: 'none', background: 'var(--crs-input-bg)', color: 'var(--crs-fg)', fontSize: 'inherit' }}
         />
         {textTimedOut && (
-          <div data-testid="search-timed-out" style={{ padding: 8, color: '#f87171' }}>
+          <div data-testid="search-timed-out" style={{ padding: 8, color: 'var(--crs-error)' }}>
             검색 시간 초과 — 결과가 일부만 표시될 수 있습니다.
           </div>
         )}

@@ -72,7 +72,13 @@ export class RipgrepSearch {
     const rgPath = await getRgPath();
 
     return new Promise((resolve, reject) => {
-      const child = spawn(rgPath, args, { cwd: workspaceRoot });
+      // GOAL 11 follow-up (PROGRESS.md: 5,000-file workspace, 3rd ripgrep spawn hitting a
+      // reproducible 5s timeout on Windows even though the same command runs in ~0.5s from a
+      // shell). `rg.exe` is a console-subsystem binary; Electron's main process has no
+      // console, so without `windowsHide` Windows must attach a fresh console host on every
+      // spawn -- overhead that only this GUI-subsystem host pays, not a shell. Low-risk: a
+      // no-op on non-Windows platforms.
+      const child = spawn(rgPath, args, { cwd: workspaceRoot, windowsHide: true });
       let stdout = '';
       let stderr = '';
       let timedOut = false;

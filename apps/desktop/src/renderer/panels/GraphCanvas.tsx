@@ -279,7 +279,7 @@ export function GraphCanvas(): React.ReactElement {
               />
             </label>
             {pathResult?.timedOut && (
-              <span data-testid="path-timed-out" style={{ color: '#f87171' }}>
+              <span data-testid="path-timed-out" style={{ color: 'var(--crs-error)' }}>
                 경로 탐색 시간 초과 — 일부 경로만 표시됩니다.
               </span>
             )}
@@ -348,7 +348,7 @@ function Placeholder({
   isError?: boolean;
 }): React.ReactElement {
   return (
-    <div data-testid={testId} style={{ height: '100%', padding: 8, color: isError ? '#f87171' : undefined }}>
+    <div data-testid={testId} style={{ height: '100%', padding: 8, color: isError ? 'var(--crs-error)' : undefined }}>
       <div style={{ fontWeight: 'bold' }}>CODE RELATIONSHIP GRAPH</div>
       <div>{message}</div>
     </div>

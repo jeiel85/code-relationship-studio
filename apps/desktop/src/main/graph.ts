@@ -1,10 +1,10 @@
 import { ipcMain, type BrowserWindow } from 'electron';
 import * as path from 'node:path';
 import { z } from 'zod';
-import { CanonicalGraphIndex, diffCanonicalGraphs, type NeighborhoodResult, type BoundedPathResult } from '@product/graph-query';
+import { CanonicalGraphIndex, diffCanonicalGraphs, ProjectionCacheStore, type NeighborhoodResult, type BoundedPathResult } from '@product/graph-query';
 import type { CanonicalGraphSnapshot, CanonicalGraphNode } from '@product/graph-domain';
 import type { WorkspaceFsEvent } from '@product/file-operations';
-import { computeWorkspaceId } from '@product/codegraphy-adapter';
+import { computeWorkspaceId, ENGINE_VERSION } from '@product/codegraphy-adapter';
 import { mapPluginResultToCanonicalGraph, type MappedPluginGraph } from '@product/plugin-host';
 import { VB6_FILE_EXTENSIONS, VB6_PLUGIN_MANIFEST } from '@product/plugin-contract';
 import { RipgrepSearch } from '@product/search';
@@ -98,7 +98,10 @@ export class GraphController {
     private readonly getMainWindow: () => BrowserWindow | null,
     // 03_system_architecture.md §7 "index phase별 시간" / "node/edge 수": optional so existing
     // callers/tests that don't care about diagnostics don't need to construct one.
-    private readonly diagnosticsRecorder?: DiagnosticsRecorder
+    private readonly diagnosticsRecorder?: DiagnosticsRecorder,
+    // GOAL 3/12-5: optional so existing callers/tests that don't care about the projection
+    // cache don't need to construct one -- same pattern as diagnosticsRecorder above.
+    private readonly projectionCache?: ProjectionCacheStore
   ) {}
 
   private setSnapshot(workspaceRoot: string, snapshot: CanonicalGraphSnapshot): void {
@@ -107,37 +110,38 @@ export class GraphController {
     this.index = new CanonicalGraphIndex(snapshot);
   }
 
+  /** Body of the `graph/indexWorkspace` IPC handler, pulled out to a plain method so the
+   * cache/reconcile logic can be unit-tested in vitest without an Electron runtime --
+   * `registerIpcHandlers` below just wires this to `ipcMain`. */
+  async indexWorkspace(root: string): Promise<CanonicalGraphSnapshot> {
+    const startedAt = Date.now();
+
+    // GOAL 3/12-5 projection cache: a hit lets a reopened workspace show its last-known
+    // graph immediately instead of waiting on a full Analysis Utility Process boot + scan.
+    // The cache key has no content fingerprint (03_system_architecture.md §5.2's "workspace
+    // settings fingerprint"/"plugin set fingerprint" are a known, documented gap — see
+    // PROGRESS.md GOAL 3), so a hit alone can't prove the workspace is unchanged since the
+    // cache was written. `reconcileInBackground` closes that gap by running the same full
+    // index afterward and pushing a `graph/patch` for whatever actually changed, reusing the
+    // exact GOAL 7 diff/patch machinery below.
+    const cached = this.projectionCache?.load({ workspaceId: computeWorkspaceId(root), schemaVersion: 1, engineVersion: ENGINE_VERSION });
+    if (cached?.status === 'hit') {
+      this.setSnapshot(root, cached.snapshot);
+      this.diagnosticsRecorder?.recordPhaseTiming('index-workspace-cache-hit', Date.now() - startedAt);
+      this.diagnosticsRecorder?.recordGraphSize(cached.snapshot.nodes.length, cached.snapshot.edges.length);
+      this.reconcileInBackground(root, cached.snapshot);
+      return cached.snapshot satisfies CanonicalGraphSnapshot;
+    }
+
+    const snapshot = await this.indexFresh(root);
+    this.setSnapshot(root, snapshot);
+    this.diagnosticsRecorder?.recordPhaseTiming('index-workspace', Date.now() - startedAt);
+    this.diagnosticsRecorder?.recordGraphSize(snapshot.nodes.length, snapshot.edges.length);
+    return snapshot satisfies CanonicalGraphSnapshot;
+  }
+
   registerIpcHandlers(): void {
-    ipcMain.handle('graph/indexWorkspace', async (_event, workspaceRoot: unknown) => {
-      const root = parseIpcArg(WorkspaceRootSchema, workspaceRoot);
-      const startedAt = Date.now();
-
-      // GOAL 10: the Plugin Host is architecturally independent of the Analysis Utility
-      // Process (03_system_architecture.md's mermaid diagram has them as separate arrows from
-      // Main) — run both, and only fail hard if NEITHER produced anything, so a VB6-only
-      // workspace still shows its graph even when the main engine can't (e.g. this sandbox's
-      // documented native-module ABI issue — see PROGRESS.md).
-      const [mainResult, pluginResult] = await Promise.allSettled([this.analysisProcess.indexWorkspace(root), this.indexVb6Plugin(root)]);
-      this.diagnosticsRecorder?.recordPhaseTiming('index-workspace', Date.now() - startedAt);
-
-      if (mainResult.status === 'fulfilled') {
-        const snapshot = mergeCanonicalGraph(mainResult.value, pluginResult.status === 'fulfilled' ? pluginResult.value : null);
-        this.setSnapshot(root, snapshot);
-        this.diagnosticsRecorder?.recordGraphSize(snapshot.nodes.length, snapshot.edges.length);
-        return snapshot satisfies CanonicalGraphSnapshot;
-      }
-
-      this.diagnosticsRecorder?.recordAnalyzerError('main-analysis-engine');
-      if (pluginResult.status === 'fulfilled' && pluginResult.value.nodes.length > 0) {
-        console.error('[GraphController] main analysis engine failed; showing the plugin-only graph instead:', mainResult.reason);
-        const snapshot = buildPluginOnlySnapshot(computeWorkspaceId(root), pluginResult.value);
-        this.setSnapshot(root, snapshot);
-        this.diagnosticsRecorder?.recordGraphSize(snapshot.nodes.length, snapshot.edges.length);
-        return snapshot satisfies CanonicalGraphSnapshot;
-      }
-
-      throw mainResult.reason;
-    });
+    ipcMain.handle('graph/indexWorkspace', async (_event, workspaceRoot: unknown) => this.indexWorkspace(parseIpcArg(WorkspaceRootSchema, workspaceRoot)));
 
     ipcMain.handle('graph/neighborhood', (_event, args: unknown): FocusNeighborhood => {
       const { nodeId, depth, direction, limit } = parseIpcArg(NeighborhoodArgsSchema, args);
@@ -153,6 +157,32 @@ export class GraphController {
       if (!this.index) throw new Error('No graph has been indexed yet');
       return this.index.boundedPath(fromId, toId, { maxDepth, maxPaths, timeoutMs: MAX_PATH_TIMEOUT_MS });
     });
+  }
+
+  /** Runs the main engine and the VB6 plugin, merges whatever succeeded into a single
+   * snapshot, and persists it to the projection cache. Only fails (throws) when neither
+   * produced anything — GOAL 10's plugin-independent-of-main-engine architecture. Shared by
+   * the cache-miss path in `graph/indexWorkspace` and by `reconcileInBackground`, so a fresh
+   * index is always computed the same way regardless of whether it started from a cache hit. */
+  private async indexFresh(root: string): Promise<CanonicalGraphSnapshot> {
+    const [mainResult, pluginResult] = await Promise.allSettled([this.analysisProcess.indexWorkspace(root), this.indexVb6Plugin(root)]);
+
+    if (mainResult.status === 'fulfilled') {
+      const snapshot = mergeCanonicalGraph(mainResult.value, pluginResult.status === 'fulfilled' ? pluginResult.value : null);
+      this.projectionCache?.save(snapshot);
+      return snapshot;
+    }
+
+    this.diagnosticsRecorder?.recordAnalyzerError('main-analysis-engine');
+    if (pluginResult.status === 'fulfilled' && pluginResult.value.nodes.length > 0) {
+      console.error('[GraphController] main analysis engine failed; showing the plugin-only graph instead:', mainResult.reason);
+      // Deliberately not cached: its `engine` field is the VB6 plugin's, not
+      // ENGINE_VERSION, so a later cache lookup keyed on ENGINE_VERSION would miss anyway
+      // and always retry the main engine -- the correct default (prefer a real result).
+      return buildPluginOnlySnapshot(computeWorkspaceId(root), pluginResult.value);
+    }
+
+    throw mainResult.reason;
   }
 
   /** GOAL 10: finds any `@product/plugin-contract` `VB6_FILE_EXTENSIONS` files in the
@@ -175,6 +205,30 @@ export class GraphController {
     // Runs are chained (not fired in parallel) so a burst of saves can't race two
     // `applyChangedFiles` calls against the same engine handle at once.
     this.refreshChain = this.refreshChain.then(() => this.refreshFromEvents(workspaceRoot, events));
+  }
+
+  /** Follows up a projection-cache hit with a real full index, so a workspace that changed
+   * while the app was closed (the cache key has no content fingerprint -- see the comment at
+   * the `graph/indexWorkspace` cache lookup) converges to the true state instead of silently
+   * staying stale until the next file save. Chained on `refreshChain` -- the same queue
+   * `handleFsEvents` uses -- so this can't race a live save into the same engine handle. */
+  private reconcileInBackground(root: string, baseSnapshot: CanonicalGraphSnapshot): void {
+    this.refreshChain = this.refreshChain.then(async () => {
+      try {
+        const freshSnapshot = await this.indexFresh(root);
+        // The user may have closed this workspace and opened another one while the
+        // reconcile was in flight -- don't clobber whatever is now on screen.
+        if (root !== this.currentWorkspaceRoot) return;
+        const patch = diffCanonicalGraphs(baseSnapshot, freshSnapshot);
+        this.setSnapshot(root, freshSnapshot);
+        this.getMainWindow()?.webContents.send('graph/patch', patch);
+      } catch (error) {
+        // The cache hit already showed something on screen; a failed reconcile just means
+        // we keep serving that cached snapshot -- same graceful-degradation posture as
+        // refreshFromEvents below.
+        console.error('[GraphController] background cache reconcile failed:', error);
+      }
+    });
   }
 
   private async refreshFromEvents(workspaceRoot: string, events: WorkspaceFsEvent[]): Promise<void> {

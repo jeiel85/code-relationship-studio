@@ -11,7 +11,7 @@ export interface ThreePanelLayoutProps {
 const RESIZE_HANDLE_STYLE: React.CSSProperties = {
   width: 4,
   cursor: 'col-resize',
-  background: '#3a3a3a',
+  background: 'var(--crs-border)',
 };
 
 export function ThreePanelLayout({ left, center, right }: ThreePanelLayoutProps): React.ReactElement {

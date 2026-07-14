@@ -6,7 +6,7 @@ import { RelationInspector } from './RelationInspector';
 const RESIZE_HANDLE_STYLE: React.CSSProperties = {
   height: 4,
   cursor: 'row-resize',
-  background: '#3a3a3a',
+  background: 'var(--crs-border)',
 };
 
 /** GOAL 8: the right-hand column now stacks the editor above the relation inspector so
