@@ -1,0 +1,21 @@
+{
+  "language": "typescript",
+  "relations": [
+    { "source": "run", "kind": "calls", "target": "describe", "expectedStatus": "inferred" },
+    { "source": "app.test.ts", "kind": "calls", "target": "run", "expectedStatus": "inferred" },
+    { "source": "Circle", "kind": "inherits", "target": "Shape", "expectedStatus": "inferred" },
+    { "source": "Square", "kind": "inherits", "target": "Shape", "expectedStatus": "inferred" },
+    { "source": "app.ts", "kind": "calls", "target": "external:totally-unresolvable-package-xyz", "expectedStatus": "unresolved" },
+    { "source": "app.ts", "kind": "imports", "target": "external:totally-unresolvable-package-xyz", "expectedStatus": "unresolved" },
+    { "source": "app.ts", "kind": "imports", "target": "Circle", "expectedStatus": "inferred" },
+    { "source": "app.ts", "kind": "imports", "target": "describe", "expectedStatus": "inferred" },
+    { "source": "app.test.ts", "kind": "imports", "target": "run", "expectedStatus": "inferred" },
+    { "source": "circle.ts", "kind": "imports", "target": "Shape", "expectedStatus": "inferred" },
+    { "source": "square.ts", "kind": "imports", "target": "Shape", "expectedStatus": "inferred" },
+    { "source": "format.ts", "kind": "imports", "target": "Shape", "expectedStatus": "inferred" },
+
+    { "source": "run", "kind": "calls", "target": "Circle.constructor", "expectedStatus": "inferred" },
+    { "source": "run", "kind": "calls", "target": "Circle.scale", "expectedStatus": "inferred" },
+    { "source": "Square.area", "kind": "calls", "target": "Square.computeArea", "expectedStatus": "inferred" }
+  ]
+}

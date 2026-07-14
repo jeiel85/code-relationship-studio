@@ -1,0 +1,55 @@
+/* No CSS reset existed before GOAL 11 -- the default 8px body margin left a visible gap around
+   the app, and there was no app-wide background/text color (only a few overlay popups set their
+   own hardcoded dark colors). This reset plus the CSS custom properties applied by theme.ts are
+   what make 01_product_requirements.md §접근성 "고대비 테마 지원" a real, app-wide effect instead
+   of a toggle that only changes a couple of popups. */
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+}
+
+/* GOAL 11 accessibility: every element made keyboard-focusable in this pass (file tree rows,
+   editor tabs, search results, ...) needs a visible, theme-aware focus indicator -- otherwise
+   keyboard users can't tell where focus is. */
+*:focus-visible {
+  outline: 2px solid var(--crs-focus, #facc15);
+  outline-offset: 1px;
+}
+
+/* GOAL 12 theme follow-up: native form controls (button/select/input/textarea) don't inherit
+   `background`/`color` the way plain text does, so before this rule every button and dropdown
+   in the app rendered with the browser's fixed light default chrome regardless of the dark/
+   high-contrast theme -- the exact "테마가 제대로 반영이 안 되는" gap reported after GOAL 11.
+   A single low-specificity rule here themes every control that doesn't already set its own
+   colors; components with an explicit inline `style` override (e.g. CodeEditor's borderless
+   tab-close button) still win, since inline styles always beat a stylesheet rule. */
+button,
+select,
+input,
+textarea {
+  background: var(--crs-input-bg, #111827);
+  color: var(--crs-fg, #e5e7eb);
+  border: 1px solid var(--crs-border, #374151);
+  border-radius: 4px;
+  font: inherit;
+  padding: 2px 6px;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(1.25);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+input[type='checkbox'] {
+  accent-color: var(--crs-focus, #facc15);
+}

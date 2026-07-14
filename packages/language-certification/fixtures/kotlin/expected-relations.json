@@ -1,0 +1,14 @@
+{
+  "language": "kotlin",
+  "relations": [
+    { "source": "run", "kind": "calls", "target": "describe", "expectedStatus": "inferred" },
+    { "source": "testRunReturnsDescription", "kind": "calls", "target": "run", "expectedStatus": "inferred" },
+    { "source": "Circle", "kind": "implements", "target": "Shape", "expectedStatus": "inferred" },
+    { "source": "Square", "kind": "implements", "target": "Shape", "expectedStatus": "inferred" },
+    { "source": "App.kt", "kind": "imports", "target": "external:totallyunresolvable.doesNotExistExternally", "expectedStatus": "unresolved" },
+
+    { "source": "App.kt", "kind": "imports", "target": "Circle", "expectedStatus": "inferred" },
+    { "source": "App.kt", "kind": "imports", "target": "describe", "expectedStatus": "inferred" },
+    { "source": "run", "kind": "calls", "target": "Circle.scale", "expectedStatus": "inferred" }
+  ]
+}

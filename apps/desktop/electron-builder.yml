@@ -1,0 +1,43 @@
+appId: com.product.code-relationship-studio
+productName: Code Relationship Studio
+directories:
+  output: release
+files:
+  - dist/**/*
+  - package.json
+# 09_security_privacy_and_licensing.md §3-4: ship the real SBOM-derived legal notices generated
+# by `pnpm generate:legal-notices` (root script). Run that script before packaging a release --
+# it is NOT run automatically here, since it re-derives from whatever is currently installed and
+# should be a deliberate, reviewable release step, not a silent side effect of every build.
+extraResources:
+  - from: ../../release-legal/ThirdPartyNotices.txt
+    to: ThirdPartyNotices.txt
+  - from: ../../release-legal/licenses
+    to: licenses
+  # GOAL 12 sample project: bundled so a first-time user can explore a real, working graph via
+  # the onboarding overlay / "샘플 프로젝트 열기" without needing their own codebase yet. Resolved
+  # at runtime by main/index.ts's resolveSampleProjectPath() (process.resourcesPath/sample-project
+  # in a packaged build).
+  - from: sample-project
+    to: sample-project
+win:
+  target: nsis
+  artifactName: ${productName}-${version}-${arch}.${ext}
+  # Code signing: electron-builder auto-detects CSC_LINK / CSC_KEY_PASSWORD env vars and signs
+  # automatically when present -- no yaml config needed. Not configured here because no signing
+  # certificate is available in this sandbox; a real release build must set those env vars (or
+  # sign the produced installer separately) before publishing (13_acceptance_criteria.md /
+  # PROGRESS.md GOAL 11 notes: unsigned-binary SmartScreen warning is a known, documented gap).
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  # 09_security_privacy_and_licensing.md §6 (로컬 전용 데이터 정책): uninstalling the app must not
+  # silently delete the user's local workspace caches/settings under userData -- only an explicit
+  # in-app action should do that. false is electron-builder's own default; kept explicit so this
+  # policy decision doesn't silently flip if the default ever changes upstream.
+  deleteAppDataOnUninstall: false
+# No auto-updater is shipped in this release. 09_security_privacy_and_licensing.md §1 only
+# requires an update mechanism conditionally ("업데이트 확인 기능을 넣을 경우, 사용자가 끌 수 있어야
+# 하고 버전 확인 외 정보를 전송하지 않는다") -- it does not mandate one. Since none is included,
+# there is no update-check network call to gate, consistent with the "네트워크 전송 없음" policy
+# verified in no-network.spec.ts.

@@ -1,0 +1,10 @@
+{
+  "language": "python",
+  "relations": [
+    { "source": "run", "kind": "calls", "target": "describe", "expectedStatus": "inferred" },
+    { "source": "test_run_returns_description", "kind": "calls", "target": "run", "expectedStatus": "inferred" },
+    { "source": "Circle", "kind": "inherits", "target": "Shape", "expectedStatus": "inferred" },
+    { "source": "Square", "kind": "inherits", "target": "Shape", "expectedStatus": "inferred" },
+    { "source": "app.py", "kind": "imports", "target": "external:totally_unresolvable_package_xyz", "expectedStatus": "unresolved" }
+  ]
+}

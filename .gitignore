@@ -19,3 +19,29 @@ scratch/
 temp/
 tmp/
 *.log
+
+# Node / pnpm
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+release/
+*.tsbuildinfo
+
+# Turbo
+.turbo/
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/
+apps/desktop/e2e/.cache/
+
+# @codegraphy-dev/core per-workspace analysis cache (regenerated on next index run)
+.codegraphy/
+
+# Generated SBOM/ThirdPartyNotices (scripts/generate-legal-notices.js) — mechanically derived
+# from the installed dependency tree, regenerate before packaging a release rather than
+# trusting a committed copy that could silently drift from the actual dependencies.
+/release-legal/

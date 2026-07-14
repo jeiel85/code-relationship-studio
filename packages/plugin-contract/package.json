@@ -1,0 +1,23 @@
+{
+  "name": "@product/plugin-contract",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src test",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@product/graph-domain": "workspace:^",
+    "@product/analysis-contract": "workspace:^",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.2",
+    "@types/node": "^22.0.0",
+    "vitest": "^2.0.5"
+  }
+}

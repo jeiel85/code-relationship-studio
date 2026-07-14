@@ -1,0 +1,23 @@
+{
+  "name": "@product/codegraphy-adapter",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src test",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@codegraphy-dev/core": "1.7.2",
+    "@product/graph-domain": "workspace:^",
+    "@product/analysis-contract": "workspace:^"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.2",
+    "@types/node": "^22.0.0",
+    "vitest": "^2.0.5"
+  }
+}

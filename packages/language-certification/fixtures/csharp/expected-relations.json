@@ -1,0 +1,14 @@
+{
+  "language": "csharp",
+  "relations": [
+    { "source": "Run", "kind": "calls", "target": "Scale", "expectedStatus": "inferred" },
+    { "source": "Run", "kind": "calls", "target": "Describe", "expectedStatus": "inferred" },
+    { "source": "TestRunReturnsDescription", "kind": "calls", "target": "Run", "expectedStatus": "inferred" },
+    { "source": "Circle", "kind": "implements", "target": "IShape", "expectedStatus": "inferred" },
+    { "source": "Square", "kind": "implements", "target": "IShape", "expectedStatus": "inferred" },
+    { "source": "Program.cs", "kind": "imports", "target": "external:Unresolvable", "expectedStatus": "unresolved" },
+
+    { "source": "Run", "kind": "calls", "target": "Circle", "expectedStatus": "inferred" },
+    { "source": "RunUnresolved", "kind": "calls", "target": "external:Unresolvable", "expectedStatus": "unresolved" }
+  ]
+}
