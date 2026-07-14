@@ -1,6 +1,7 @@
 {
   "name": "code-relationship-studio-root",
   "private": true,
+  "license": "MIT",
   "packageManager": "pnpm@11.7.0",
   "workspaces": [
     "apps/*",
