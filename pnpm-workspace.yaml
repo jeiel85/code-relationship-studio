@@ -1,6 +1,8 @@
 packages:
   - 'apps/*'
   - 'packages/*'
+overrides:
+  tree-sitter: 0.25.1
 allowBuilds:
   '@driftlog/tree-sitter-dart': true
   '@ladybugdb/core': true

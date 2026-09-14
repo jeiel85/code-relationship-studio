@@ -4,6 +4,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  tree-sitter: 0.25.1
+
 importers:
 
   .:
@@ -454,7 +457,7 @@ packages:
     engines: {node: '>=18'}
     peerDependencies:
       node-addon-api: ^7.1.0
-      tree-sitter: '>=0.22.0'
+      tree-sitter: 0.25.1
     peerDependenciesMeta:
       tree-sitter:
         optional: true
@@ -925,7 +928,7 @@ packages:
   '@tree-sitter-grammars/tree-sitter-kotlin@1.1.0':
     resolution: {integrity: sha512-vlVXaxEE8t2kpJgfZpa8XVvxcnKw9AYtRTgy7KWjsDmAsadk06RxAT80IXOgGQnmM9i/orQn1nD84gPNUHu6DQ==}
     peerDependencies:
-      tree-sitter: ^0.22.4
+      tree-sitter: 0.25.1
     peerDependenciesMeta:
       tree-sitter:
         optional: true
@@ -933,7 +936,7 @@ packages:
   '@tree-sitter-grammars/tree-sitter-lua@0.4.1':
     resolution: {integrity: sha512-EwagFaU6ZveVk18/Y8qUhZkkiBKnQ7dSCHbm//TUroLVKy3i1rOYGy/cNHtSkAb1eDvS1HhCLybH2S541Cya/g==}
     peerDependencies:
-      tree-sitter: ^0.22.4
+      tree-sitter: 0.25.1
     peerDependenciesMeta:
       tree-sitter:
         optional: true
@@ -1196,6 +1199,7 @@ packages:
   '@xmldom/xmldom@0.8.13':
     resolution: {integrity: sha512-KRYzxepc14G/CEpEGc3Yn+JKaAeT63smlDr+vjB8jRfgTBBI9wRj/nkQEO+ucV8p8I9bfKLWp37uHgFrbntPvw==}
     engines: {node: '>=10.0.0'}
+    deprecated: this version has critical issues, please update to the latest version
 
   abbrev@4.0.0:
     resolution: {integrity: sha512-a1wflyaL0tHtJSmLSOVybYhy22vRih4eduhhrkcjgrWGnRfrZtovJ2FRjxuTtkkj47O/baf0R86QU5OuYpz8fA==}
@@ -1694,6 +1698,7 @@ packages:
   eslint@9.39.5:
     resolution: {integrity: sha512-DgZS62aPLXKlnxILS/AYCoRvHaZeXceIzlXPkkGGzJWSow1aEk0lbTlxUSlyjC8jcaKxAdOnTDz+o1JFSBsyjw==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
+    deprecated: This version is no longer supported. Please see https://eslint.org/version-support for other options.
     hasBin: true
     peerDependencies:
       jiti: '*'
@@ -2642,7 +2647,7 @@ packages:
   tree-sitter-c-sharp@0.23.1:
     resolution: {integrity: sha512-9zZ4FlcTRWWfRf6f4PgGhG8saPls6qOOt75tDfX7un9vQZJmARjPrAC6yBNCX2T/VKcCjIDbgq0evFaB3iGhQw==}
     peerDependencies:
-      tree-sitter: ^0.21.1
+      tree-sitter: 0.25.1
     peerDependenciesMeta:
       tree-sitter:
         optional: true
@@ -2650,7 +2655,7 @@ packages:
   tree-sitter-c@0.23.6:
     resolution: {integrity: sha512-0dxXKznVyUA0s6PjNolJNs2yF87O5aL538A/eR6njA5oqX3C3vH4vnx3QdOKwuUdpKEcFdHuiDpRKLLCA/tjvQ==}
     peerDependencies:
-      tree-sitter: ^0.22.1
+      tree-sitter: 0.25.1
     peerDependenciesMeta:
       tree-sitter:
         optional: true
@@ -2658,7 +2663,7 @@ packages:
   tree-sitter-c@0.24.1:
     resolution: {integrity: sha512-lkYwWN3SRecpvaeqmFKkuPNR3ZbtnvHU+4XAEEkJdrp3JfSp2pBrhXOtvfsENUneye76g889Y0ddF2DM0gEDpA==}
     peerDependencies:
-      tree-sitter: ^0.22.4
+      tree-sitter: 0.25.1
     peerDependenciesMeta:
       tree-sitter:
         optional: true
@@ -2671,7 +2676,7 @@ packages:
   tree-sitter-cpp@0.23.4:
     resolution: {integrity: sha512-qR5qUDyhZ5jJ6V8/umiBxokRbe89bCGmcq/dk94wI4kN86qfdV8k0GHIUEKaqWgcu42wKal5E97LKpLeVW8sKw==}
     peerDependencies:
-      tree-sitter: ^0.21.1
+      tree-sitter: 0.25.1
     peerDependenciesMeta:
       tree-sitter:
         optional: true
@@ -2679,7 +2684,7 @@ packages:
   tree-sitter-go@0.25.0:
     resolution: {integrity: sha512-APBc/Dq3xz/e35Xpkhb1blu5UgW+2E3RyGWawZSCNcbGwa7jhSQPS8KsUupuzBla8PCo8+lz9W/JDJjmfRa2tw==}
     peerDependencies:
-      tree-sitter: ^0.25.0
+      tree-sitter: 0.25.1
     peerDependenciesMeta:
       tree-sitter:
         optional: true
@@ -2687,7 +2692,7 @@ packages:
   tree-sitter-haskell@0.23.1:
     resolution: {integrity: sha512-qG4CYhejveu9DLMLEGBz/n9/TTeGSFLC6wniwOgG6m8/v7Dng8qR0ob0EVG7+XH+9WiOxohpGA23EhceWuxY4w==}
     peerDependencies:
-      tree-sitter: ^0.21.1
+      tree-sitter: 0.25.1
     peerDependenciesMeta:
       tree-sitter:
         optional: true
@@ -2695,7 +2700,7 @@ packages:
   tree-sitter-java@0.23.5:
     resolution: {integrity: sha512-Yju7oQ0Xx7GcUT01mUglPP+bYfvqjNCGdxqigTnew9nLGoII42PNVP3bHrYeMxswiCRM0yubWmN5qk+zsg0zMA==}
     peerDependencies:
-      tree-sitter: ^0.21.1
+      tree-sitter: 0.25.1
     peerDependenciesMeta:
       tree-sitter:
         optional: true
@@ -2703,7 +2708,7 @@ packages:
   tree-sitter-javascript@0.23.1:
     resolution: {integrity: sha512-/bnhbrTD9frUYHQTiYnPcxyHORIw157ERBa6dqzaKxvR/x3PC4Yzd+D1pZIMS6zNg2v3a8BZ0oK7jHqsQo9fWA==}
     peerDependencies:
-      tree-sitter: ^0.21.1
+      tree-sitter: 0.25.1
     peerDependenciesMeta:
       tree-sitter:
         optional: true
@@ -2711,7 +2716,7 @@ packages:
   tree-sitter-javascript@0.25.0:
     resolution: {integrity: sha512-1fCbmzAskZkxcZzN41sFZ2br2iqTYP3tKls1b/HKGNPQUVOpsUxpmGxdN/wMqAk3jYZnYBR1dd/y/0avMeU7dw==}
     peerDependencies:
-      tree-sitter: ^0.25.0
+      tree-sitter: 0.25.1
     peerDependenciesMeta:
       tree-sitter:
         optional: true
@@ -2719,7 +2724,7 @@ packages:
   tree-sitter-objc@3.0.2:
     resolution: {integrity: sha512-Hs0ohmx1u5M+0K7efoW+dv/corhBsfjftfIYLtp7dSGeJ+Zj4c33tDIboBYLs6qijRlz6wtHFxa0YX+FibLulA==}
     peerDependencies:
-      tree-sitter: ^0.22.1
+      tree-sitter: 0.25.1
     peerDependenciesMeta:
       tree-sitter:
         optional: true
@@ -2727,7 +2732,7 @@ packages:
   tree-sitter-php@0.24.2:
     resolution: {integrity: sha512-zwgAePc/HozNaWOOfwRAA+3p8yhuehRw8Fb7vn5qd2XjiIc93uJPryDTMYTSjBRjVIUg/KY6pM3rRzs8dSwKfw==}
     peerDependencies:
-      tree-sitter: ^0.22.4
+      tree-sitter: 0.25.1
     peerDependenciesMeta:
       tree-sitter:
         optional: true
@@ -2735,7 +2740,7 @@ packages:
   tree-sitter-python@0.25.0:
     resolution: {integrity: sha512-eCmJx6zQa35GxaCtQD+wXHOhYqBxEL+bp71W/s3fcDMu06MrtzkVXR437dRrCrbrDbyLuUDJpAgycs7ncngLXw==}
     peerDependencies:
-      tree-sitter: ^0.25.0
+      tree-sitter: 0.25.1
     peerDependenciesMeta:
       tree-sitter:
         optional: true
@@ -2743,7 +2748,7 @@ packages:
   tree-sitter-ruby@0.23.1:
     resolution: {integrity: sha512-d9/RXgWjR6HanN7wTYhS5bpBQLz1VkH048Vm3CodPGyJVnamXMGb8oEhDypVCBq4QnHui9sTXuJBBP3WtCw5RA==}
     peerDependencies:
-      tree-sitter: ^0.21.1
+      tree-sitter: 0.25.1
     peerDependenciesMeta:
       tree-sitter:
         optional: true
@@ -2751,7 +2756,7 @@ packages:
   tree-sitter-rust@0.24.0:
     resolution: {integrity: sha512-NWemUDf629Tfc90Y0Z55zuwPCAHkLxWnMf2RznYu4iBkkrQl2o/CHGB7Cr52TyN5F1DAx8FmUnDtCy9iUkXZEQ==}
     peerDependencies:
-      tree-sitter: ^0.22.1
+      tree-sitter: 0.25.1
     peerDependenciesMeta:
       tree-sitter:
         optional: true
@@ -2759,7 +2764,7 @@ packages:
   tree-sitter-scala@0.24.0:
     resolution: {integrity: sha512-vkMuAUrBZ1zZz2XcGDQk18Kz73JkpgaeXzbNVobPke0G35sd9jH32aUxG6OLRKM7et0TbsfqkWf4DeJoGk4K1g==}
     peerDependencies:
-      tree-sitter: ^0.21.1
+      tree-sitter: 0.25.1
     peerDependenciesMeta:
       tree-sitter:
         optional: true
@@ -2767,7 +2772,7 @@ packages:
   tree-sitter-swift@0.7.1:
     resolution: {integrity: sha512-pneKVTuGamaBsqqqfB9BvNQjktzh/0IVPR54jLB5Fq/JTDQwYHd0Wo6pVyZ5jAYpbztzq+rJ/rpL9ruxTmSoKw==}
     peerDependencies:
-      tree-sitter: ^0.22.1
+      tree-sitter: 0.25.1
       tree_sitter: '*'
     peerDependenciesMeta:
       tree_sitter:
@@ -2776,13 +2781,13 @@ packages:
   tree-sitter-typescript@0.23.2:
     resolution: {integrity: sha512-e04JUUKxTT53/x3Uq1zIL45DoYKVfHH4CZqwgZhPg5qYROl5nQjV+85ruFzFGZxu+QeFVbRTPDRnqL9UbU4VeA==}
     peerDependencies:
-      tree-sitter: ^0.21.0
+      tree-sitter: 0.25.1
     peerDependenciesMeta:
       tree-sitter:
         optional: true
 
-  tree-sitter@0.25.0:
-    resolution: {integrity: sha512-PGZZzFW63eElZJDe/b/R/LbsjDDYJa5UEjLZJB59RQsMX+fo0j54fqBPn1MGKav/QNa0JR0zBiVaikYDWCj5KQ==}
+  tree-sitter@0.25.1:
+    resolution: {integrity: sha512-mrcEdkYtHfrK1A6fs3O6FxkBo0Qig5XUXqHhxUOQu0bmPo00QF4XaSx4edpazdHwxnSCjlGKGgIqWdaN4dvTLA==}
 
   truncate-utf8-bytes@1.0.2:
     resolution: {integrity: sha512-95Pu1QXQvruGEhv62XCMO3Mm90GscOCClvrIUwCM0PYOXK3kaF3l3sIHxx71ThJfcbM2O5Au6SO3AWCSEfW4mQ==}
@@ -3133,27 +3138,27 @@ snapshots:
     dependencies:
       '@codegraphy-dev/plugin-api': 5.3.0
       '@codegraphy-dev/plugin-markdown': 1.1.8
-      '@driftlog/tree-sitter-dart': 1.0.4(node-addon-api@8.9.0)(tree-sitter@0.25.0)
+      '@driftlog/tree-sitter-dart': 1.0.4(node-addon-api@8.9.0)(tree-sitter@0.25.1)
       '@ladybugdb/core': 0.15.4
-      '@tree-sitter-grammars/tree-sitter-kotlin': 1.1.0(tree-sitter@0.25.0)
-      '@tree-sitter-grammars/tree-sitter-lua': 0.4.1(tree-sitter@0.25.0)
+      '@tree-sitter-grammars/tree-sitter-kotlin': 1.1.0(tree-sitter@0.25.1)
+      '@tree-sitter-grammars/tree-sitter-lua': 0.4.1(tree-sitter@0.25.1)
       minimatch: 10.2.5
-      tree-sitter: 0.25.0
-      tree-sitter-c: 0.24.1(tree-sitter@0.25.0)
-      tree-sitter-c-sharp: 0.23.1(tree-sitter@0.25.0)
-      tree-sitter-cpp: 0.23.4(tree-sitter@0.25.0)
-      tree-sitter-go: 0.25.0(tree-sitter@0.25.0)
-      tree-sitter-haskell: 0.23.1(tree-sitter@0.25.0)
-      tree-sitter-java: 0.23.5(tree-sitter@0.25.0)
-      tree-sitter-javascript: 0.25.0(tree-sitter@0.25.0)
-      tree-sitter-objc: 3.0.2(tree-sitter@0.25.0)
-      tree-sitter-php: 0.24.2(tree-sitter@0.25.0)
-      tree-sitter-python: 0.25.0(tree-sitter@0.25.0)
-      tree-sitter-ruby: 0.23.1(tree-sitter@0.25.0)
-      tree-sitter-rust: 0.24.0(tree-sitter@0.25.0)
-      tree-sitter-scala: 0.24.0(tree-sitter@0.25.0)
-      tree-sitter-swift: 0.7.1(tree-sitter@0.25.0)
-      tree-sitter-typescript: 0.23.2(tree-sitter@0.25.0)
+      tree-sitter: 0.25.1
+      tree-sitter-c: 0.24.1(tree-sitter@0.25.1)
+      tree-sitter-c-sharp: 0.23.1(tree-sitter@0.25.1)
+      tree-sitter-cpp: 0.23.4(tree-sitter@0.25.1)
+      tree-sitter-go: 0.25.0(tree-sitter@0.25.1)
+      tree-sitter-haskell: 0.23.1(tree-sitter@0.25.1)
+      tree-sitter-java: 0.23.5(tree-sitter@0.25.1)
+      tree-sitter-javascript: 0.25.0(tree-sitter@0.25.1)
+      tree-sitter-objc: 3.0.2(tree-sitter@0.25.1)
+      tree-sitter-php: 0.24.2(tree-sitter@0.25.1)
+      tree-sitter-python: 0.25.0(tree-sitter@0.25.1)
+      tree-sitter-ruby: 0.23.1(tree-sitter@0.25.1)
+      tree-sitter-rust: 0.24.0(tree-sitter@0.25.1)
+      tree-sitter-scala: 0.24.0(tree-sitter@0.25.1)
+      tree-sitter-swift: 0.7.1(tree-sitter@0.25.1)
+      tree-sitter-typescript: 0.23.2(tree-sitter@0.25.1)
     transitivePeerDependencies:
       - node-addon-api
       - supports-color
@@ -3165,12 +3170,12 @@ snapshots:
     dependencies:
       '@codegraphy-dev/plugin-api': 5.3.0
 
-  '@driftlog/tree-sitter-dart@1.0.4(node-addon-api@8.9.0)(tree-sitter@0.25.0)':
+  '@driftlog/tree-sitter-dart@1.0.4(node-addon-api@8.9.0)(tree-sitter@0.25.1)':
     dependencies:
       node-addon-api: 8.9.0
       node-gyp-build: 4.8.4
     optionalDependencies:
-      tree-sitter: 0.25.0
+      tree-sitter: 0.25.1
 
   '@electron/asar@3.4.1':
     dependencies:
@@ -3569,20 +3574,20 @@ snapshots:
     dependencies:
       defer-to-connect: 2.0.1
 
-  '@tree-sitter-grammars/tree-sitter-kotlin@1.1.0(tree-sitter@0.25.0)':
+  '@tree-sitter-grammars/tree-sitter-kotlin@1.1.0(tree-sitter@0.25.1)':
     dependencies:
       node-addon-api: 8.9.0
       node-gyp-build: 4.8.4
       npm-check-updates: 17.1.18
     optionalDependencies:
-      tree-sitter: 0.25.0
+      tree-sitter: 0.25.1
 
-  '@tree-sitter-grammars/tree-sitter-lua@0.4.1(tree-sitter@0.25.0)':
+  '@tree-sitter-grammars/tree-sitter-lua@0.4.1(tree-sitter@0.25.1)':
     dependencies:
       node-addon-api: 8.9.0
       node-gyp-build: 4.8.4
     optionalDependencies:
-      tree-sitter: 0.25.0
+      tree-sitter: 0.25.1
 
   '@turbo/darwin-64@2.10.4':
     optional: true
@@ -5439,132 +5444,132 @@ snapshots:
     dependencies:
       is-number: 7.0.0
 
-  tree-sitter-c-sharp@0.23.1(tree-sitter@0.25.0):
+  tree-sitter-c-sharp@0.23.1(tree-sitter@0.25.1):
     dependencies:
       node-addon-api: 8.9.0
       node-gyp-build: 4.8.4
     optionalDependencies:
-      tree-sitter: 0.25.0
+      tree-sitter: 0.25.1
 
-  tree-sitter-c@0.23.6(tree-sitter@0.25.0):
+  tree-sitter-c@0.23.6(tree-sitter@0.25.1):
     dependencies:
       node-addon-api: 8.9.0
       node-gyp-build: 4.8.4
     optionalDependencies:
-      tree-sitter: 0.25.0
+      tree-sitter: 0.25.1
 
-  tree-sitter-c@0.24.1(tree-sitter@0.25.0):
+  tree-sitter-c@0.24.1(tree-sitter@0.25.1):
     dependencies:
       node-addon-api: 8.9.0
       node-gyp-build: 4.8.4
     optionalDependencies:
-      tree-sitter: 0.25.0
+      tree-sitter: 0.25.1
 
   tree-sitter-cli@0.23.2: {}
 
-  tree-sitter-cpp@0.23.4(tree-sitter@0.25.0):
+  tree-sitter-cpp@0.23.4(tree-sitter@0.25.1):
     dependencies:
       node-addon-api: 8.9.0
       node-gyp-build: 4.8.4
-      tree-sitter-c: 0.23.6(tree-sitter@0.25.0)
+      tree-sitter-c: 0.23.6(tree-sitter@0.25.1)
     optionalDependencies:
-      tree-sitter: 0.25.0
+      tree-sitter: 0.25.1
 
-  tree-sitter-go@0.25.0(tree-sitter@0.25.0):
-    dependencies:
-      node-addon-api: 8.9.0
-      node-gyp-build: 4.8.4
-    optionalDependencies:
-      tree-sitter: 0.25.0
-
-  tree-sitter-haskell@0.23.1(tree-sitter@0.25.0):
+  tree-sitter-go@0.25.0(tree-sitter@0.25.1):
     dependencies:
       node-addon-api: 8.9.0
       node-gyp-build: 4.8.4
     optionalDependencies:
-      tree-sitter: 0.25.0
+      tree-sitter: 0.25.1
 
-  tree-sitter-java@0.23.5(tree-sitter@0.25.0):
+  tree-sitter-haskell@0.23.1(tree-sitter@0.25.1):
     dependencies:
       node-addon-api: 8.9.0
       node-gyp-build: 4.8.4
     optionalDependencies:
-      tree-sitter: 0.25.0
+      tree-sitter: 0.25.1
 
-  tree-sitter-javascript@0.23.1(tree-sitter@0.25.0):
+  tree-sitter-java@0.23.5(tree-sitter@0.25.1):
     dependencies:
       node-addon-api: 8.9.0
       node-gyp-build: 4.8.4
     optionalDependencies:
-      tree-sitter: 0.25.0
+      tree-sitter: 0.25.1
 
-  tree-sitter-javascript@0.25.0(tree-sitter@0.25.0):
+  tree-sitter-javascript@0.23.1(tree-sitter@0.25.1):
     dependencies:
       node-addon-api: 8.9.0
       node-gyp-build: 4.8.4
     optionalDependencies:
-      tree-sitter: 0.25.0
+      tree-sitter: 0.25.1
 
-  tree-sitter-objc@3.0.2(tree-sitter@0.25.0):
-    dependencies:
-      node-addon-api: 8.9.0
-      node-gyp-build: 4.8.4
-      tree-sitter-c: 0.23.6(tree-sitter@0.25.0)
-    optionalDependencies:
-      tree-sitter: 0.25.0
-
-  tree-sitter-php@0.24.2(tree-sitter@0.25.0):
+  tree-sitter-javascript@0.25.0(tree-sitter@0.25.1):
     dependencies:
       node-addon-api: 8.9.0
       node-gyp-build: 4.8.4
     optionalDependencies:
-      tree-sitter: 0.25.0
+      tree-sitter: 0.25.1
 
-  tree-sitter-python@0.25.0(tree-sitter@0.25.0):
+  tree-sitter-objc@3.0.2(tree-sitter@0.25.1):
+    dependencies:
+      node-addon-api: 8.9.0
+      node-gyp-build: 4.8.4
+      tree-sitter-c: 0.23.6(tree-sitter@0.25.1)
+    optionalDependencies:
+      tree-sitter: 0.25.1
+
+  tree-sitter-php@0.24.2(tree-sitter@0.25.1):
     dependencies:
       node-addon-api: 8.9.0
       node-gyp-build: 4.8.4
     optionalDependencies:
-      tree-sitter: 0.25.0
+      tree-sitter: 0.25.1
 
-  tree-sitter-ruby@0.23.1(tree-sitter@0.25.0):
+  tree-sitter-python@0.25.0(tree-sitter@0.25.1):
     dependencies:
       node-addon-api: 8.9.0
       node-gyp-build: 4.8.4
     optionalDependencies:
-      tree-sitter: 0.25.0
+      tree-sitter: 0.25.1
 
-  tree-sitter-rust@0.24.0(tree-sitter@0.25.0):
+  tree-sitter-ruby@0.23.1(tree-sitter@0.25.1):
     dependencies:
       node-addon-api: 8.9.0
       node-gyp-build: 4.8.4
     optionalDependencies:
-      tree-sitter: 0.25.0
+      tree-sitter: 0.25.1
 
-  tree-sitter-scala@0.24.0(tree-sitter@0.25.0):
+  tree-sitter-rust@0.24.0(tree-sitter@0.25.1):
     dependencies:
       node-addon-api: 8.9.0
       node-gyp-build: 4.8.4
     optionalDependencies:
-      tree-sitter: 0.25.0
+      tree-sitter: 0.25.1
 
-  tree-sitter-swift@0.7.1(tree-sitter@0.25.0):
+  tree-sitter-scala@0.24.0(tree-sitter@0.25.1):
     dependencies:
       node-addon-api: 8.9.0
       node-gyp-build: 4.8.4
-      tree-sitter: 0.25.0
+    optionalDependencies:
+      tree-sitter: 0.25.1
+
+  tree-sitter-swift@0.7.1(tree-sitter@0.25.1):
+    dependencies:
+      node-addon-api: 8.9.0
+      node-gyp-build: 4.8.4
+      tree-sitter: 0.25.1
       tree-sitter-cli: 0.23.2
       which: 2.0.2
 
-  tree-sitter-typescript@0.23.2(tree-sitter@0.25.0):
+  tree-sitter-typescript@0.23.2(tree-sitter@0.25.1):
     dependencies:
       node-addon-api: 8.9.0
       node-gyp-build: 4.8.4
-      tree-sitter-javascript: 0.23.1(tree-sitter@0.25.0)
+      tree-sitter-javascript: 0.23.1(tree-sitter@0.25.1)
     optionalDependencies:
-      tree-sitter: 0.25.0
+      tree-sitter: 0.25.1
 
-  tree-sitter@0.25.0:
+  tree-sitter@0.25.1:
     dependencies:
       node-addon-api: 8.9.0
       node-gyp-build: 4.8.4
